@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub - Connect & Share</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="authModal" class="modal active">
+    <div class="modal-overlay"></div>
+    <div class="modal-content auth-modal">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>SocialHub</h1>
+          <p class="auth-subtitle">Connect with friends and share your moments</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Login</button>
+          <button class="auth-tab" data-tab="register">Register</button>
+        </div>
+        <form id="loginForm" class="auth-form active">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="loginUsername" required placeholder="Enter username">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+          <div class="auth-error" id="loginError"></div>
+        </form>
+        <form id="registerForm" class="auth-form">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="regUsername" required placeholder="Choose username">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="regEmail" required placeholder="Enter email">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" required placeholder="Min 6 characters">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+          <div class="auth-error" id="registerError"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <nav class="sidebar">
+      <div class="sidebar-header"><h2>SocialHub</h2></div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-page="feed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a></li>
+        <li><a href="#" class="nav-link" data-page="explore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Explore</span></a></li>
+        <li><a href="#" class="nav-link" data-page="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a></li>
+      </ul>
+      <div class="sidebar-footer"><button id="logoutBtn" class="btn btn-secondary btn-full"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Logout</span></button></div>
+    </nav>
+
+    <nav class="mobile-nav">
+      <a href="#" class="mobile-nav-link active" data-page="feed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+      <a href="#" class="mobile-nav-link" data-page="explore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
+      <a href="#" class="mobile-nav-link" data-page="create"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="16"/><line x1="8" x2="16" y1="12" y2="12"/></svg></a>
+      <a href="#" class="mobile-nav-link" data-page="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+    </nav>
+
+    <main class="main-content">
+      <div class="create-post-card">
+        <div class="create-post-header">
+          <img id="createPostAvatar" src="/uploads/default-avatar.svg" alt="Avatar" class="avatar">
+          <div class="create-post-input-area">
+            <textarea id="postContent" placeholder="What's on your mind?" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="create-post-actions">
+          <span class="char-count"><span id="charCount">0</span>/1000</span>
+          <button id="createPostBtn" class="btn btn-primary" disabled>Post</button>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <div class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Search users...">
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div id="feedContainer" class="feed-container"></div>
+      <div id="loadingSkeleton" class="skeleton-container">
+        <div class="skeleton-post">
+          <div class="skeleton-header">
+            <div class="skeleton-avatar"></div>
+            <div class="skeleton-lines"><div class="skeleton-line short"></div><div class="skeleton-line shorter"></div></div>
+          </div>
+          <div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
+        </div>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m9 9 2 2 4-4"/></svg>
+        <h3>No posts yet</h3>
+        <p>Be the first to share something!</p>
+      </div>
+    </main>
+
+    <aside class="right-sidebar">
+      <div class="user-card">
+        <img id="userAvatar" src="/uploads/default-avatar.svg" alt="Avatar" class="avatar-large">
+        <h3 id="userName">User</h3>
+        <p id="userHandle">@user</p>
+        <div class="user-stats">
+          <div class="stat" id="statPosts">
+            <span class="stat-value" id="userPosts">0</span>
+            <span class="stat-label">Posts</span>
+          </div>
+          <div class="stat" id="statFollowing">
+            <span class="stat-value" id="userFollowing">0</span>
+            <span class="stat-label">Following</span>
+          </div>
+          <div class="stat" id="statFollowers">
+            <span class="stat-value" id="userFollowers">0</span>
+            <span class="stat-label">Followers</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/feed.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

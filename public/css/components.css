@@ -1,0 +1,149 @@
+.profile-container { max-width: 800px; margin: 0 auto; }
+
+.profile-header {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-avatar-large { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; }
+.profile-header h2 { font-size: 1.75rem; margin-bottom: 4px; }
+.profile-handle { color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 12px; }
+.profile-bio { color: var(--text-secondary); max-width: 500px; margin: 0 auto 24px; }
+
+.profile-stats { display: flex; justify-content: center; gap: 40px; margin-bottom: 24px; }
+.profile-stat { text-align: center; }
+.profile-stat-value { display: block; font-size: 1.5rem; font-weight: 700; }
+.profile-stat-label { font-size: 0.875rem; color: var(--text-muted); }
+
+.profile-actions { display: flex; justify-content: center; gap: 12px; }
+
+.post-menu { position: relative; }
+.post-menu-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 160px;
+  padding: 8px 0;
+  display: none;
+  z-index: 10;
+}
+.post-menu-dropdown.active { display: block; }
+
+.post-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  width: 100%;
+}
+
+.post-menu-item.danger { color: #ef4444; }
+
+.comment-delete-btn {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.comment:hover .comment-delete-btn { opacity: 1; }
+.comment-delete-btn:hover { color: #ef4444; }
+
+@keyframes likeBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.post-action.liking svg { animation: likeBounce 0.3s ease; }
+
+.profile-not-found { text-align: center; padding: 80px 20px; }
+
+/* Follow List Modal */
+.follow-list-modal {
+  max-width: 400px;
+  padding: 0;
+}
+
+.follow-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.follow-list-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.close-modal-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.close-modal-btn:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.follow-list-content {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.follow-user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.follow-user-item:hover {
+  background: var(--bg-secondary);
+}
+
+.follow-user-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.follow-user-info {
+  flex: 1;
+}
+
+.follow-user-info h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.follow-user-info p {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,21 @@
+@media (max-width: 1200px) {
+  .app { grid-template-columns: var(--sidebar-width) 1fr; }
+  .right-sidebar { display: none; }
+  .main-content { padding: 24px; }
+}
+
+@media (max-width: 768px) {
+  :root { --sidebar-width: 0; }
+  .app { display: flex; flex-direction: column; }
+  .sidebar { display: none; }
+  .mobile-nav { display: flex; }
+  .main-content { padding: 16px; padding-bottom: 80px; max-width: 100%; }
+  .modal-content { max-width: 95%; }
+}
+
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+  .post-actions { gap: 16px; }
+  .add-comment { flex-wrap: wrap; }
+  .add-comment input { width: 100%; }
+}
